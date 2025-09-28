@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JerseyStore - Official Football Jerseys</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>⚽ JerseyStore</h1>
+            </div>
+           
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search jerseys..." class="search-input">
+                <button onclick="searchProducts()" class="search-button">🔍</button>
+            </div>
+           
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('products')">Shop</a></li>
+                <li><a href="#" onclick="showSection('cart')">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <!-- Hero Section -->
+        <section class="beautiful-hero">
+            <div class="hero-main-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span>🔥 Limited Edition</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Official Football<br>
+                        <span class="highlight">Jerseys</span>
+                    </h1>
+                    <p class="hero-description">
+                        Wear the passion of your favorite players with authentic national team jerseys.
+                        From Messi to Ronaldo, we have them all.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showSection('products')">
+                            <span>Shop Collection</span>
+                            <div class="btn-shine"></div>
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToFeatured()">
+                            View Players
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-jerseys">
+                        <div class="jersey-item jersey-1">
+                            <div class="jersey-circle argentina">
+                                <span>10</span>
+                            </div>
+                            <span class="jersey-label">Messi</span>
+                        </div>
+                        <div class="jersey-item jersey-2">
+                            <div class="jersey-circle portugal">
+                                <span>7</span>
+                            </div>
+                            <span class="jersey-label">Ronaldo</span>
+                        </div>
+                        <div class="jersey-item jersey-3">
+                            <div class="jersey-circle brazil">
+                                <span>10</span>
+                            </div>
+                            <span class="jersey-label">Neymar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Team Jerseys</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Featured Players -->
+        <section class="featured-players-section" id="featured-players">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Star Players Collection</h2>
+                    <p>Get authentic jerseys of world's best football stars</p>
+                </div>
+               
+                <div class="players-showcase">
+                    <div class="player-card" onclick="addToCart(1)">
+                        <div class="player-image">
+                            <img src="https://images.unsplash.com/photo-1643208589886-9dc12bb9cc9c?w=300&h=300&fit=crop&crop=face" alt="Lionel Messi">
+                            <div class="player-overlay">
+                                <div class="jersey-badge argentina">10</div>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <h3>Lionel Messi</h3>
+                            <p class="team">Argentina</p>
+                            <div class="player-price">$89.99</div>
+                            <button class="card-btn">Add to Cart</button>
+                        </div>
+                    </div>
+
+
+                    <div class="player-card" onclick="addToCart(3)">
+                        <div class="player-image">
+                            <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=300&h=300&fit=crop&crop=face" alt="Cristiano Ronaldo">
+                            <div class="player-overlay">
+                                <div class="jersey-badge portugal">7</div>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <h3>Cristiano Ronaldo</h3>
+                            <p class="team">Portugal</p>
+                            <div class="player-price">$87.99</div>
+                            <button class="card-btn">Add to Cart</button>
+                        </div>
+                    </div>
+
+
+                    <div class="player-card" onclick="addToCart(2)">
+                        <div class="player-image">
+                            <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=300&h=300&fit=crop&crop=face" alt="Neymar Jr">
+                            <div class="player-overlay">
+                                <div class="jersey-badge brazil">10</div>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <h3>Neymar Jr</h3>
+                            <p class="team">Brazil</p>
+                            <div class="player-price">$84.99</div>
+                            <button class="card-btn">Add to Cart</button>
+                        </div>
+                    </div>
+
+
+                    <div class="player-card" onclick="addToCart(4)">
+                        <div class="player-image">
+                            <img src="https://images.unsplash.com/photo-1594736797933-d0401ba94693?w=300&h=300&fit=crop&crop=face" alt="Kylian Mbappé">
+                            <div class="player-overlay">
+                                <div class="jersey-badge france">10</div>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <h3>Kylian Mbappé</h3>
+                            <p class="team">France</p>
+                            <div class="player-price">$91.99</div>
+                            <button class="card-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose JerseyStore?</h2>
+                    <p>We provide the best shopping experience for football fans</p>
+                </div>
+               
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🏆</div>
+                        <h3>100% Authentic</h3>
+                        <p>Official licensed products with genuine quality and branding</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Fast Delivery</h3>
+                        <p>Free worldwide shipping on orders over $100</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💯</div>
+                        <h3>Quality Guarantee</h3>
+                        <p>30-day money back guarantee on all products</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Secure Payment</h3>
+                        <p>Safe and secure payment methods</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="products-page">
+            <div class="container">
+                <div class="products-header">
+                    <h1>All Jersey Collection</h1>
+                    <p>Official national team jerseys from around the world</p>
+                   
+                    <!-- Filter Buttons -->
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterJerseys('all')">All Jerseys</button>
+                        <button class="filter-btn" onclick="filterJerseys('messi')">Messi</button>
+                        <button class="filter-btn" onclick="filterJerseys('argentina')">Argentina</button>
+                        <button class="filter-btn" onclick="filterJerseys('brazil')">Brazil</button>
+                        <button class="filter-btn" onclick="filterJerseys('portugal')">Portugal</button>
+                    </div>
+                </div>
+               
+                <div class="products-grid" id="products-container">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Cart Section -->
+    <section id="cart" class="section">
+        <div class="cart-container">
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-total">
+                Total: $<span id="total-price">0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+             <h3>JerseyStore</h3>
+            <p>&copy; 2025 Anik Hossain. All rights reserved.</p>
+            <p>Independent University, Bangladesh</p>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
